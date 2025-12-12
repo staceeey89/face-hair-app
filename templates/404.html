@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Страница не найдена - Система рекомендации причесок{% endblock %}
+
+{% block content %}
+<div class="text-center">
+    <div class="result-card">
+        <i class="fas fa-exclamation-triangle fa-5x text-warning mb-4"></i>
+        <h1>404 - Страница не найдена</h1>
+        <p class="lead text-muted">К сожалению, запрашиваемая страница не существует.</p>
+        <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg">
+            <i class="fas fa-home"></i> Вернуться на главную
+        </a>
+    </div>
+</div>
+{% endblock %}

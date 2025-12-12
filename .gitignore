@@ -1,0 +1,18 @@
+venv/
+.venv/
+env/
+
+__pycache__/
+*.pyc
+
+# БД (для создания запустите скрипт initialize_db.py)
+*.db
+*.sqlite3
+
+data/images/user_uploads/*
+!data/images/user_uploads/.gitkeep
+
+.idea/
+.vscode/
+
+*.log

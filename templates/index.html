@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - Система рекомендации причесок{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 text-center">
+        <h1 class="display-4 mb-4">Подбор идеальной прически</h1>
+        <p class="lead mb-5">Загрузите свое фото, и наш искусственный интеллект определит форму вашего лица и подберет лучшие прически.</p>
+
+        <div class="card shadow-sm">
+            <div class="card-body p-5">
+                <form action="{{ url_for('upload_file') }}" method="post" enctype="multipart/form-data">
+
+                    <!-- Загрузка фото -->
+                    <div class="mb-4">
+                        <label for="file" class="form-label h5">1. Загрузите ваше фото</label>
+                        <input class="form-control form-control-lg" type="file" id="file" name="file" accept=".jpg,.jpeg,.png" required>
+                        <div class="form-text">Лицо должно быть хорошо освещено и смотреть прямо в камеру.</div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <!-- Выбор пола -->
+                        <div class="col-md-6">
+                            <label class="form-label h5">2. Ваш пол</label>
+                            <select class="form-select form-select-lg" name="gender" required>
+                                <option value="" disabled selected>Выберите пол</option>
+                                <option value="женский">Женский</option>
+                                <option value="мужской">Мужской</option>
+                            </select>
+                        </div>
+
+                        <!-- Выбор длины (ЧЕКБОКСЫ) -->
+                        <div class="col-md-6">
+                            <label class="form-label h5">3. Желаемая длина</label>
+                            <div class="text-start border rounded p-2">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="hair_length" value="короткие" id="len1">
+                                    <label class="form-check-label" for="len1">Короткие</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="hair_length" value="средние" id="len2" checked>
+                                    <label class="form-check-label" for="len2">Средние</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="hair_length" value="длинные" id="len3">
+                                    <label class="form-check-label" for="len3">Длинные</label>
+                                </div>
+                            </div>
+                            <div class="form-text">Можно выбрать несколько вариантов</div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-lg px-5 w-100">
+                        <i class="fas fa-magic me-2"></i> Подобрать прическу
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
